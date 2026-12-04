@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(239,233,221,.08);border:1px solid var(--line);backdrop-filter:blur(6px)}
 
+.collage{display:none}
 /* Stats */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats+section{}
@@ -280,11 +281,23 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 }
 @media (min-width:980px){
   .nav-links{display:flex}
-  .hero{align-items:center}
-  .hero-inner{padding-bottom:0}
-  .hero-bg img{object-position:center 26%}
-  .hero::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(11,11,12,.75) 38%,rgba(11,11,12,.1) 70%),linear-gradient(180deg,transparent 70%,var(--ink))}
-  .hero-bg{left:28%}
+  .hero{align-items:center;min-height:100vh;background:radial-gradient(ellipse 60% 70% at 75% 50%,rgba(203,182,119,.13),transparent 70%),radial-gradient(ellipse 40% 50% at 95% 90%,rgba(91,42,145,.18),transparent 70%)}
+  .hero-bg,.hero::after{display:none}
+  .hero-inner{display:grid;grid-template-columns:.85fr 1.35fr;gap:20px;align-items:center;padding:110px var(--pad) 70px}
+  .hero h1{font-size:clamp(96px,10vw,150px)}
+  .hero h1 .serif{font-size:.4em;white-space:nowrap}
+  .collage{display:flex;align-items:center;justify-content:center;height:min(560px,70vh)}
+  .c{position:relative;flex:none;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:5/7;box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid rgba(239,233,221,.12);animation:floaty 7s ease-in-out infinite}
+  .c img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .c figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(11,11,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .c2{height:92%;z-index:2;animation-delay:-2s}
+  .c1,.c3{height:66%}
+  .c1 img,.c3 img{filter:brightness(.8)}
+  .c1{margin-right:-56px;rotate:-6deg}
+  .c3{margin-left:-56px;rotate:6deg;animation-delay:-4s}
+  .c3 figcaption{left:auto;right:12px}
+  .hero-cta{flex-wrap:nowrap}
+  @keyframes floaty{50%{translate:0 -10px}}
   .sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
   .about-grid{grid-template-columns:1fr 1.05fr;gap:80px;align-items:center}
   .steps{grid-template-columns:repeat(4,1fr);border-top:0;gap:24px}
@@ -316,6 +329,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 <section class="hero" id="top" style="padding:0">
   <div class="hero-bg"><img src="assets/hero2.jpg" alt="Fresh textured curly cut by Dan" fetchpriority="high"></div>
   <div class="wrap hero-inner">
+   <div class="hero-text">
     <div class="eyebrow">Harrisonburg, VA &nbsp;·&nbsp; NOVA</div>
     <h1 class="h-display"><span class="serif">the #1 JMU barber</span>Cut By<br>Dan.</h1>
     <p class="lede">Scissor and texture specialist. Fades, tapers, mullets, curls and bleach. Every cut fully styled, from the consult to the cologne.</p>
@@ -326,6 +340,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
       </a>
       <a class="btn btn-ghost" href="#work">See the Work</a>
     </div>
+   </div>
+   <div class="collage" aria-hidden="true">
+     <figure class="c c1"><img src="assets/Dct21fAp-Bn.jpg" alt=""><figcaption>Textured crop</figcaption></figure>
+     <figure class="c c2"><img src="assets/hero2.jpg" alt=""><figcaption>Curly flow + taper</figcaption></figure>
+     <figure class="c c3"><img src="assets/Dbl3aehpRBE.jpg" alt=""><figcaption>Curls + low fade</figcaption></figure>
+   </div>
   </div>
 </section>
 
