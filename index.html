@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip{font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(239,233,221,.08);border:1px solid var(--line);backdrop-filter:blur(6px)}
 
 .collage{display:none}
+.hero-blur{display:none}
 /* Stats */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats+section{}
@@ -260,12 +261,14 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 /* Mobile hero: full-screen photo, text over the dark shirt area */
 @media (max-width:979px){
   .hero{min-height:100svh;align-items:stretch}
-  .hero-bg{top:clamp(165px,25svh,215px)}
-  .hero-bg img{object-position:50% 0%;animation:none;transform:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
-  .hero-inner{display:flex;padding-top:calc(clamp(100px,15svh,128px) + env(safe-area-inset-top))}
+  .hero-blur{display:block;position:absolute;inset:0;background:url(assets/hero3.jpg) center 20%/cover no-repeat;filter:blur(18px) brightness(.55) saturate(1.1);transform:scale(1.2)}
+  .hero{overflow:hidden}
+  .hero-bg{top:clamp(175px,26svh,225px)}
+  .hero-bg img{object-position:50% 0%;animation:none;transform:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+  .hero-inner{display:flex;padding-top:calc(clamp(112px,17.5svh,148px) + env(safe-area-inset-top))}
   .hero-text{display:flex;flex-direction:column;width:100%}
   .hero p.lede{margin-top:auto}
-  .hero::after{background:linear-gradient(180deg,rgba(11,11,12,.2) 0%,rgba(11,11,12,0) 14%,rgba(11,11,12,0) 70%,rgba(11,11,12,.75) 81%,rgba(11,11,12,.94) 89%,var(--ink) 100%)}
+  .hero::after{background:linear-gradient(180deg,rgba(11,11,12,.35) 0%,rgba(11,11,12,.15) 30%,rgba(11,11,12,0) 42%,rgba(11,11,12,0) 70%,rgba(11,11,12,.75) 81%,rgba(11,11,12,.94) 89%,var(--ink) 100%)}
   .hero-inner{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
   .hero h1{font-size:clamp(58px,17vw,92px);margin:8px 0 12px}
   .hero h1 .serif{font-size:.44em}
@@ -338,6 +341,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 
 <!-- HERO -->
 <section class="hero" id="top" style="padding:0">
+  <div class="hero-blur" aria-hidden="true"></div>
   <div class="hero-bg"><img src="assets/hero3.jpg" alt="Fresh textured crop by Dan" fetchpriority="high"></div>
   <div class="wrap hero-inner">
    <div class="hero-text">
