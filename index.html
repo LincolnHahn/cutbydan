@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Cut By Dan — #1 JMU Barber · Harrisonburg, VA</title>
+<meta name="description" content="Cut By Dan — scissor and texture specialist in Harrisonburg, VA (sometimes NOVA). Styled haircuts, beard, and bleach. Book online.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Cut By Dan — #1 JMU Barber">
+<meta property="og:description" content="Scissor + texture specialist. Harrisonburg, VA. Book your cut.">
+<meta property="og:image" content="assets/DggO4UFjhcH.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --ink-2:#141416; --ink-3:#1d1d20; --line:rgba(239,233,221,.12);
+  --bone:#efe9dd; --muted:#a39d92; --gold:#cbb677; --gold-2:#e2d39c; --purple:#5b2a91;
+  --display:'Anton', Impact, sans-serif; --body:'Inter', system-ui, -apple-system, sans-serif;
+  --serif:'Instrument Serif', Georgia, serif;
+  --pad:clamp(20px,5vw,56px); --max:1200px;
+  --book:"https://booksy.com/en-us/1573603_cutbydan-barbershop_barber-shop_134574_harrisonburg";
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.h-display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.serif{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--gold-2)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em;transition:transform .2s ease, background .2s ease, color .2s ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#111}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-ghost{border:1px solid rgba(239,233,221,.35);color:var(--bone)}
+.btn-ghost:hover{background:rgba(239,233,221,.08)}
+.btn svg{width:18px;height:18px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s ease, border-color .3s ease;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
+.nav.scrolled{background:rgba(11,11,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.logo .pole{width:8px;height:26px;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--gold) 0 5px,var(--bone) 5px 10px,var(--purple) 10px 15px,var(--bone) 15px 20px)}
+.nav-links{display:none;gap:34px;font-size:14px;font-weight:500;color:#cfc9bd}
+.nav-links a:hover{color:var(--bone)}
+.nav .btn{height:42px;padding:0 20px;font-size:14px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:35% 20%;transform:scale(1.04);animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.1) 30%,rgba(11,11,12,.55) 58%,var(--ink) 96%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(110px,14vh,140px)}
+.hero h1{font-size:clamp(64px,18vw,168px);margin:14px 0 18px}
+.hero h1 .serif{display:block;font-size:.42em;line-height:1.1;margin-bottom:.08em}
+.hero p.lede{max-width:440px;color:#d8d2c6;font-size:17px}
+.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-cta .btn{flex:1 1 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(239,233,221,.08);border:1px solid var(--line);backdrop-filter:blur(6px)}
+
+/* Stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:22px 0;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,7vw,44px);font-weight:400;line-height:1;color:var(--bone)}
+.stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* Marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:16px 0;background:var(--ink-2)}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee span{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.06em;padding:0 22px;color:#cfc9bd;white-space:nowrap}
+.marquee span i{font-style:normal;color:var(--gold);padding-left:22px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:clamp(72px,11vw,130px) 0;scroll-margin-top:40px}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(48px,11vw,96px)}
+.sec-head p{color:var(--muted);max-width:480px}
+
+/* Services */
+.menu{display:grid;gap:14px}
+.svc{position:relative;display:block;background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:24px 22px;transition:border-color .25s ease, transform .25s ease}
+.svc:hover{border-color:rgba(203,182,119,.5)}
+.svc:active{transform:scale(.99)}
+.svc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.svc h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;letter-spacing:.01em;line-height:1.05}
+.price{font-family:var(--display);font-size:34px;color:var(--gold);line-height:1}
+.svc .meta{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.tag.hot{color:#111;background:var(--gold);border-color:var(--gold)}
+.svc ul{list-style:none;display:grid;gap:6px;color:#cfc9bd;font-size:14.5px}
+.svc li{padding-left:20px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--gold)}
+.svc .go{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+.svc .go svg{width:20px;height:20px;transition:transform .2s}
+.svc:hover .go svg{transform:translateX(4px)}
+.note{margin-top:18px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.note b{color:var(--bone);font-weight:600}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.g-item{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:var(--ink-3)}
+.g-item img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s ease}
+.g-item:hover img{transform:scale(1.05)}
+.g-item.tall{grid-row:span 2;aspect-ratio:auto}
+.more-row{display:flex;justify-content:center;margin-top:28px}
+
+/* Reels */
+.reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 8px;margin:0 calc(var(--pad) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-left:var(--pad)}
+.reels::-webkit-scrollbar{display:none}
+.reel{flex:0 0 68%;max-width:300px;scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--ink-3);text-align:left}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
+.reel .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(239,233,221,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(239,233,221,.4);display:grid;place-items:center;z-index:2;transition:transform .25s, background .25s}
+.reel:hover .play{transform:translate(-50%,-50%) scale(1.08);background:var(--gold)}
+.reel .play svg{width:22px;height:22px;margin-left:3px}
+.reel .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;font-weight:600;font-size:15px;line-height:1.3}
+.reel .cap small{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.scroll-hint{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:14px}
+
+/* About */
+.about{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;gap:36px}
+.about-photos{position:relative}
+.about-photos .main{border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.about-photos .main img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.about-photos .inset{position:absolute;right:-6px;bottom:-26px;width:42%;border-radius:14px;overflow:hidden;border:4px solid var(--ink-2);aspect-ratio:4/5;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.about-photos .inset img{width:100%;height:100%;object-fit:cover}
+.about-photos .badge{position:absolute;left:14px;top:14px;background:rgba(11,11,12,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#43d17a;box-shadow:0 0 0 4px rgba(67,209,122,.2)}
+.about-copy h2{font-size:clamp(46px,10vw,84px);margin:14px 0 22px}
+.about-copy p{color:#cfc9bd;margin-bottom:16px;font-size:16.5px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.pillar{border:1px solid var(--line);border-radius:14px;padding:16px}
+.pillar b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:19px;letter-spacing:.02em;margin-bottom:4px}
+.pillar span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+
+/* Reviews */
+.stars{color:var(--gold);letter-spacing:3px;font-size:16px}
+.reviews{display:grid;gap:14px}
+.review{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:linear-gradient(180deg,var(--ink-2),var(--ink))}
+.review blockquote{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.2;margin:14px 0 20px;color:var(--bone)}
+.review .who{display:flex;align-items:center;gap:12px;font-size:14px}
+.review .av{width:36px;height:36px;border-radius:50%;background:var(--ink-3);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--gold);font-size:14px}
+.review .who small{display:block;color:var(--muted);font-size:12px}
+.rating-card{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid rgba(203,182,119,.35);border-radius:18px;padding:22px;background:rgba(203,182,119,.06);margin-bottom:14px}
+.rating-card b{font-family:var(--display);font-size:56px;font-weight:400;line-height:1}
+.rating-card p{font-size:13px;color:var(--muted)}
+
+/* Steps */
+.steps{display:grid;gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:30px;color:var(--gold);line-height:1}
+.step h4{font-size:17px;font-weight:600;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--muted)}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;text-align:center;padding:clamp(90px,14vw,160px) 0}
+.cta-bg{position:absolute;inset:0;opacity:.28}
+.cta-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,11,12,.4),var(--ink) 75%)}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(58px,15vw,150px);margin:16px 0 22px}
+.cta p{color:#cfc9bd;max-width:420px;margin:0 auto 30px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-area-inset-bottom))}
+.foot{display:grid;gap:28px}
+.foot h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.foot a{display:block;padding:4px 0;color:#cfc9bd}
+.foot a:hover{color:var(--gold)}
+.socials{display:flex;gap:10px}
+.socials a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;padding:0}
+.socials svg{width:20px;height:20px}
+.fine{margin-top:36px;font-size:12px;color:#6f6a62;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* Sticky mobile book bar */
+.bookbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(20,20,22,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(239,233,221,.14);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.bookbar.show{transform:none}
+.bookbar .t{font-size:13px;line-height:1.25}
+.bookbar .t b{display:block;font-size:15px}
+.bookbar .t span{color:var(--muted)}
+.bookbar .btn{height:46px;padding:0 22px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{position:relative;width:min(420px,100%);max-height:calc(100svh - 32px);display:flex;flex-direction:column}
+.modal-box iframe{width:100%;height:min(760px,calc(100svh - 110px));border:0;border-radius:14px;background:#fff}
+.modal-box img{width:100%;max-height:calc(100svh - 110px);object-fit:contain;border-radius:14px}
+.modal-close{position:absolute;top:-6px;right:-6px;transform:translateY(-100%);width:44px;height:44px;border-radius:50%;background:rgba(239,233,221,.12);display:grid;place-items:center}
+.modal-close svg{width:20px;height:20px}
+.modal-actions{display:flex;justify-content:center;margin-top:12px}
+.modal-actions a{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee-track,.hero-bg img{animation:none}}
+
+/* ---------- Desktop ---------- */
+@media (min-width:760px){
+  .menu{grid-template-columns:repeat(3,1fr)}
+  .svc{padding:30px 28px}
+  .gallery{grid-template-columns:repeat(4,1fr);gap:10px}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .reel{flex:0 0 260px}
+  .foot{grid-template-columns:2fr 1fr 1fr 1fr}
+  .hero-cta .btn{flex:0 0 auto}
+}
+@media (min-width:980px){
+  .nav-links{display:flex}
+  .hero{align-items:center}
+  .hero-inner{padding-bottom:0}
+  .hero-bg img{object-position:center 22%}
+  .hero::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(11,11,12,.75) 38%,rgba(11,11,12,.1) 70%),linear-gradient(180deg,transparent 70%,var(--ink))}
+  .hero-bg{left:28%}
+  .sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .about-grid{grid-template-columns:1fr 1.05fr;gap:80px;align-items:center}
+  .steps{grid-template-columns:repeat(4,1fr);border-top:0;gap:24px}
+  .step{grid-template-columns:1fr;border:1px solid var(--line);border-radius:18px;padding:26px}
+  .bookbar{display:none}
+  footer{padding-bottom:48px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Cut By Dan home"><span class="pole"></span>Cut By Dan</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">The Work</a>
+      <a href="#reels">Reels</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a class="btn btn-gold book-link" href="#" target="_blank" rel="noopener">Book Now</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-bg"><img src="assets/DggO4UFjhcH.jpg" alt="Dan cutting a client's hair" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Harrisonburg, VA &nbsp;·&nbsp; JMU</div>
+    <h1 class="h-display"><span class="serif">the #1 JMU barber</span>Cut By<br>Dan.</h1>
+    <p class="lede">Scissor and texture specialist. Fades, tapers, mullets, curls and bleach. Every cut fully styled, from the consult to the cologne.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold book-link" href="#" target="_blank" rel="noopener">
+        Book Your Cut
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#work">See the Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>5.0★</b><span>Booksy</span></div>
+    <div class="stat"><b>2.7K+</b><span>Followers</span></div>
+    <div class="stat"><b>3+ Yrs</b><span>Experience</span></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Scissor Cuts<i>✦</i></span><span>Texture<i>✦</i></span><span>Tapers<i>✦</i></span><span>Modern Mullets<i>✦</i></span><span>Curls<i>✦</i></span><span>Bleach<i>✦</i></span><span>Beard<i>✦</i></span><span>Fades<i>✦</i></span>
+    <span>Scissor Cuts<i>✦</i></span><span>Texture<i>✦</i></span><span>Tapers<i>✦</i></span><span>Modern Mullets<i>✦</i></span><span>Curls<i>✦</i></span><span>Bleach<i>✦</i></span><span>Beard<i>✦</i></span><span>Fades<i>✦</i></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">The Menu</div>
+        <h2 class="h-display" style="margin-top:12px">Services</h2>
+      </div>
+      <p>Simple pricing, no surprises. Every service includes a one-on-one consultation so you leave with exactly what you asked for.</p>
+    </div>
+
+    <div class="menu">
+      <a class="svc rv book-link" href="#" target="_blank" rel="noopener">
+        <div class="svc-top"><h3>Styled Haircut</h3><span class="price">$35</span></div>
+        <div class="meta"><span class="tag hot">Most Popular</span><span class="tag">1 hr</span></div>
+        <ul>
+          <li>Personalized consultation</li>
+          <li>Full cut, fully styled</li>
+          <li>Neck shave + aftershave cologne</li>
+        </ul>
+        <div class="go">Book this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+      <a class="svc rv book-link" href="#" target="_blank" rel="noopener">
+        <div class="svc-top"><h3>Haircut + Beard</h3><span class="price">$45</span></div>
+        <div class="meta"><span class="tag">1 hr</span></div>
+        <ul>
+          <li>Everything in the Styled Haircut</li>
+          <li>Beard shaped and lined up</li>
+          <li>Neck shave + aftershave cologne</li>
+        </ul>
+        <div class="go">Book this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+      <a class="svc rv book-link" href="#" target="_blank" rel="noopener">
+        <div class="svc-top"><h3>Bleach Service</h3><span class="price">$80</span></div>
+        <div class="meta"><span class="tag">2 hrs</span></div>
+        <ul>
+          <li>Two bleach + two toner sessions</li>
+          <li>Pro rinse + toner shampoo</li>
+          <li>Styled with product to finish</li>
+        </ul>
+        <div class="go">Book this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </div>
+    <p class="note rv"><span>✂️</span><span><b>After hours or special requests?</b> DM <a href="https://www.instagram.com/cutbydan_/" target="_blank" rel="noopener" style="color:var(--gold)">@cutbydan_</a> on Instagram.</span></p>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Portfolio</div>
+        <h2 class="h-display" style="margin-top:12px">The Work</h2>
+      </div>
+      <p>Straight from the chair. Tap any cut to see it bigger.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <div class="more-row rv"><a class="btn btn-ghost" href="https://www.instagram.com/cutbydan_/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      More on Instagram</a></div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section id="reels" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Watch</div>
+        <h2 class="h-display" style="margin-top:12px">In The Chair</h2>
+      </div>
+      <p>Transformations, before-and-afters, and the occasional rescue mission.</p>
+    </div>
+    <div class="reels" id="reelRow"></div>
+    <div class="scroll-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Swipe for more · tap to play</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos rv">
+      <div class="main"><img src="assets/DeXXGXGiepP.jpg" alt="Dan cutting on set at a photoshoot" loading="lazy" style="object-position:30% 40%"></div>
+      <div class="inset"><img src="assets/DfKpygtp10w.jpg" alt="Dan, the barber" loading="lazy" style="object-position:center 70%"></div>
+      <div class="badge"><span class="dot"></span>Taking new clients</div>
+    </div>
+    <div class="about-copy rv">
+      <div class="eyebrow">Meet Your Barber</div>
+      <h2 class="h-display">Daniel. <span class="serif">Student by day,</span> barber always.</h2>
+      <p>Dan is a JMU student who has been cutting for over three years, building a following one fresh cut at a time across Harrisonburg and Northern Virginia.</p>
+      <p>His specialty is scissor work and texture: the cuts that need a real eye, not just a clipper guard. From photoshoot sets to dorm-room chairs, the standard is the same. You walk out looking like the best version of you.</p>
+      <div class="pillars">
+        <div class="pillar"><b>Scissor Work</b><span>Precision shaping for length and flow.</span></div>
+        <div class="pillar"><b>Texture</b><span>Curls, waves, crops and fringes done right.</span></div>
+        <div class="pillar"><b>Fades &amp; Tapers</b><span>Clean blends that grow out well.</span></div>
+        <div class="pillar"><b>Bleach</b><span>Full platinum, toned and styled.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Reviews</div>
+        <h2 class="h-display" style="margin-top:12px">Word Is Out</h2>
+      </div>
+      <p>Every single review on Booksy is five stars.</p>
+    </div>
+    <div class="rating-card rv">
+      <div><b>5.0</b><div class="stars">★★★★★</div></div>
+      <p style="text-align:right">Based on verified<br>Booksy clients</p>
+    </div>
+    <div class="reviews">
+      <figure class="review rv">
+        <div class="stars">★★★★★</div>
+        <blockquote>“Best fade of my life. Dan’s the man, make sure to book him ASAP.”</blockquote>
+        <figcaption class="who"><span class="av">Y</span><span>Yared<small>Styled Haircut · Verified</small></span></figcaption>
+      </figure>
+      <figure class="review rv">
+        <div class="stars">★★★★★</div>
+        <blockquote>“Tell him what you want and he delivers. If you don’t get cut by Dan then you not the man!”</blockquote>
+        <figcaption class="who"><span class="av">A</span><span>Andy<small>Styled Haircut · Verified</small></span></figcaption>
+      </figure>
+      <figure class="review rv">
+        <div class="stars">★★★★★</div>
+        <blockquote>“Dan, cause he’s the MAN. This guy knows ball when it comes to hair care.”</blockquote>
+        <figcaption class="who"><span class="av">D</span><span>Daniel<small>Styled Haircut · Verified</small></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Good To Know</div>
+        <h2 class="h-display" style="margin-top:12px">How It Works</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div><h4>Book online</h4><p>Pick a service and time on Booksy. Takes under a minute.</p></div></div>
+      <div class="step rv"><div><h4>Get the address</h4><p>Dan texts you the morning of with the address and instructions.</p></div></div>
+      <div class="step rv"><div><h4>Come ready</h4><p>Show up with clean, washed hair, no product. Same for your beard.</p></div></div>
+      <div class="step rv"><div><h4>Walk out fresh</h4><p>Consult, cut, style, neck shave and a spritz of cologne.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"><img src="assets/Dct21fAp-Bn.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Spots fill up fast</div>
+    <h2 class="h-display rv">Get Cut<br>By Dan.</h2>
+    <p class="rv">Grab your spot before the week fills up. Harrisonburg most days, NOVA on select dates.</p>
+    <a class="btn btn-gold book-link rv" href="#" target="_blank" rel="noopener" style="height:60px;padding:0 36px;font-size:16px">
+      Book on Booksy
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo" style="padding:0"><span class="pole"></span>Cut By Dan</a>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px;max-width:300px">Scissor + texture specialist. Serving JMU and Harrisonburg, VA, with select dates in Northern Virginia.</p>
+      </div>
+      <div>
+        <h5>Location</h5>
+        <p style="color:#cfc9bd;font-size:15px">Harrisonburg, VA 22801<br><span style="color:var(--muted);font-size:13px">Exact address texted the morning of your appointment.</span></p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="#services">Services</a>
+        <a href="#work">The Work</a>
+        <a href="#reviews">Reviews</a>
+        <a class="book-link" href="#" target="_blank" rel="noopener">Book</a>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <div class="socials">
+          <a href="https://www.instagram.com/cutbydan_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@cutbydan_" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="fine"><span>© <span id="yr"></span> Cut By Dan. All rights reserved.</span><span>Go Dukes 🟡🟣</span></div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BOOK BAR -->
+<div class="bookbar" id="bookbar">
+  <div class="t"><b>Cut By Dan</b><span>Styled cuts from $35</span></div>
+  <a class="btn btn-gold book-link" href="#" target="_blank" rel="noopener">Book Now</a>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="modalContent"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+const BOOK = "https://booksy.com/en-us/1573603_cutbydan-barbershop_barber-shop_134574_harrisonburg";
+document.querySelectorAll('.book-link').forEach(a => a.href = BOOK);
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Gallery: finished cuts
+const cuts = ["Dct21fAp-Bn","Dbl3aehpRBE","DcrVy5Lp2wP","Db_NkinugXG","DdcFHcrpB_E","Dcy7YBuJgvx","DbwEsJLJPhA","DbeRWlsJecR","DcCAzgfJTKb","Dbtdt-uJ0Nk","DcJ2fLzpznU","Dcowm3bpkPR","DbgewMSJh0j","Dbq_-poptvf","DcEx2QqhcTC","DYsgoiOJZHc"];
+const g = document.getElementById('gallery');
+cuts.forEach((id,i) => {
+  const b = document.createElement('button');
+  b.className = 'g-item rv';
+  b.setAttribute('aria-label','View haircut photo');
+  b.innerHTML = `<img src="assets/${id}.jpg" alt="Haircut by Cut By Dan" loading="lazy">`;
+  b.onclick = () => openModal(`<img src="assets/${id}.jpg" alt="Haircut by Cut By Dan">`, `https://www.instagram.com/reel/${id}/`, 'View on Instagram');
+  g.appendChild(b);
+});
+
+// Reels
+const reels = [
+  ["Dfm_Mw5JNod","Transformation","6+ inches cut off. Did I save him?"],
+  ["Da8jPZ_pg0O","Taper","Instant taper"],
+  ["DfKpygtp10w","JMU","#1 ranked college barber: who has the best cut?"],
+  ["DgDmPJmBP5C","Glow up","The power of a haircut"],
+  ["Da8fQB6JTjb","Trend","Who had the best modern mullet?"],
+  ["DbY6o8vJwF4","Before / after","Who sold the 3 man?"],
+];
+const row = document.getElementById('reelRow');
+reels.forEach(([id,tag,cap]) => {
+  const b = document.createElement('button');
+  b.className = 'reel';
+  b.innerHTML = `<img src="assets/${id}.jpg" alt="" loading="lazy">
+    <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+    <span class="cap"><small>${tag}</small>${cap}</span>`;
+  b.onclick = () => openModal(`<iframe src="https://www.instagram.com/reel/${id}/embed/" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" title="Instagram reel"></iframe>`, `https://www.instagram.com/reel/${id}/`, 'Open in Instagram');
+  row.appendChild(b);
+});
+
+// Modal
+const modal = document.getElementById('modal');
+function openModal(html, link, label){
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalActions').innerHTML = `<a href="${link}" target="_blank" rel="noopener">${label} ↗</a>`;
+  modal.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeModal(){ modal.classList.remove('open'); document.getElementById('modalContent').innerHTML=''; document.body.style.overflow=''; }
+document.getElementById('modalClose').onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Nav + book bar on scroll
+const nav = document.getElementById('nav'), bar = document.getElementById('bookbar');
+const onScroll = () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 40);
+  bar.classList.toggle('show', y > window.innerHeight * 0.7);
+};
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
