@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Book a Cut — Cut By Dan</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --ink-2:#141416; --ink-3:#1d1d20; --line:rgba(239,233,221,.12);
+  --bone:#efe9dd; --muted:#a39d92; --gold:#cbb677; --gold-2:#e2d39c; --purple:#5b2a91;
+  --display:'Anton', Impact, sans-serif; --body:'Inter', system-ui, -apple-system, sans-serif;
+  --serif:'Instrument Serif', Georgia, serif; --pad:clamp(20px,5vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.h-display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92}
+.serif{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--gold-2)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.back{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#cfc9bd}
+.back svg{width:20px;height:20px}
+.logo{font-family:var(--display);font-size:20px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.pole{width:7px;height:22px;border-radius:4px;background:repeating-linear-gradient(-45deg,var(--gold) 0 5px,var(--bone) 5px 10px,var(--purple) 10px 15px,var(--bone) 15px 20px)}
+.spacer{width:62px}
+
+/* Header */
+.head{padding:34px 0 10px;display:flex;gap:16px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--gold),var(--purple));flex:none}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%;border:2.5px solid var(--ink)}
+.head h1{font-size:clamp(40px,11vw,60px)}
+.head p{font-size:14px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.head p .st{color:var(--gold)}
+
+/* Steps */
+.blk{padding:30px 0 6px}
+.blk-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.num{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);flex:none;transition:.25s}
+.blk.done .num{background:var(--gold);border-color:var(--gold);color:#111}
+.blk-h h2{font-size:18px;font-weight:600}
+.blk-h small{margin-left:auto;font-size:13px;color:var(--muted)}
+.blk.locked{opacity:.38;pointer-events:none}
+
+/* Services */
+.svcs{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:16px;background:var(--ink-2);border:1.5px solid var(--line);transition:border-color .2s, background .2s}
+.opt:hover{border-color:rgba(203,182,119,.45)}
+.opt.sel{border-color:var(--gold);background:rgba(203,182,119,.08)}
+.radio{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(239,233,221,.35);flex:none;display:grid;place-items:center}
+.opt.sel .radio{border-color:var(--gold)}
+.opt.sel .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.opt .info{flex:1;min-width:0}
+.opt b{display:block;font-size:16px;font-weight:600}
+.opt span.d{font-size:13px;color:var(--muted)}
+.opt .pr{font-family:var(--display);font-size:26px;color:var(--gold);line-height:1}
+
+/* Dates */
+.month{font-size:14px;font-weight:600;color:#cfc9bd;margin-bottom:10px}
+.dates{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:0 0 64px;scroll-snap-align:start;padding:12px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--ink-2);text-align:center;transition:.2s}
+.date small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.date b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15}
+.date i{display:block;font-style:normal;font-size:10.5px;color:var(--muted)}
+.date.sel{background:var(--gold);border-color:var(--gold);color:#111}
+.date.sel small,.date.sel i{color:#3a3320}
+.date:disabled{opacity:.35;cursor:not-allowed}
+
+/* Times */
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--ink-2);font-weight:600;font-size:15px;transition:.2s}
+.time:hover:not(:disabled){border-color:rgba(203,182,119,.5)}
+.time.sel{background:var(--gold);border-color:var(--gold);color:#111}
+.time:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.empty{font-size:14px;color:var(--muted);padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+
+/* Form */
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:13px;font-weight:500;color:#cfc9bd;margin-bottom:6px}
+.field input,.field textarea{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--ink-2);font-size:16px;outline:none;transition:border-color .2s}
+.field textarea{height:92px;padding:14px 16px;resize:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder{color:#6f6a62}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prep{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(91,42,145,.14);border:1px solid rgba(91,42,145,.4);font-size:13.5px;color:#d9d0e8;margin-top:6px}
+
+/* Bottom bar */
+.pad-bottom{height:140px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(17,17,19,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:14px}
+.sum{flex:1;min-width:0;font-size:13px;color:var(--muted);line-height:1.35}
+.sum b{display:block;color:var(--bone);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta{height:54px;padding:0 26px;border-radius:999px;background:var(--gold);color:#111;font-weight:700;font-size:15px;transition:.2s;white-space:nowrap}
+.cta:disabled{background:#2a2a2d;color:#77726a;cursor:not-allowed}
+
+/* Confirmation */
+.done-wrap{display:none;padding:50px 0 60px;text-align:center}
+body.confirmed .flow,body.confirmed .bar{display:none}
+body.confirmed .done-wrap{display:block}
+.check{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 24px;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.check svg{width:40px;height:40px;stroke:#111;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s .3s ease forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done-wrap h1{font-size:clamp(48px,13vw,76px)}
+.done-wrap>p{color:#cfc9bd;max-width:380px;margin:14px auto 0}
+.ticket{margin:30px auto 0;max-width:420px;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--ink-2);overflow:hidden}
+.ticket .row{display:flex;justify-content:space-between;gap:16px;padding:15px 20px;border-bottom:1px dashed var(--line);font-size:14.5px}
+.ticket .row:last-child{border-bottom:0}
+.ticket .row span{color:var(--muted)}
+.ticket .row b{font-weight:600;text-align:right}
+.ticket .row.total b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--gold)}
+.actions{display:grid;gap:10px;max-width:420px;margin:22px auto 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;font-weight:600;font-size:15px}
+.btn-gold{background:var(--gold);color:#111}
+.btn-ghost{border:1px solid rgba(239,233,221,.3)}
+.btn svg{width:18px;height:18px}
+.next-up{max-width:420px;margin:30px auto 0;text-align:left;display:grid;gap:12px}
+.next-up div{display:flex;gap:12px;font-size:14px;color:#cfc9bd}
+.next-up div b{color:var(--gold);font-family:var(--display);font-weight:400;font-size:18px;width:24px;flex:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>Back</a>
+    <a href="index.html" class="logo"><span class="pole"></span>Cut By Dan</a>
+    <span class="spacer"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="flow">
+    <div class="head">
+      <span class="avatar"><img src="assets/dan.jpg" alt="Dan"></span>
+      <div>
+        <div class="eyebrow">Book With Dan</div>
+        <h1 class="h-display">Book a Cut</h1>
+        <p><span class="st">★★★★★</span> 5.0 · Harrisonburg, VA</p>
+      </div>
+    </div>
+
+    <!-- 1. Service -->
+    <section class="blk" id="b1">
+      <div class="blk-h"><span class="num">1</span><h2>Choose a service</h2></div>
+      <div class="svcs" id="svcs"></div>
+    </section>
+
+    <!-- 2. Date -->
+    <section class="blk locked" id="b2">
+      <div class="blk-h"><span class="num">2</span><h2>Pick a day</h2><small id="monthLbl"></small></div>
+      <div class="dates" id="dates"></div>
+    </section>
+
+    <!-- 3. Time -->
+    <section class="blk locked" id="b3">
+      <div class="blk-h"><span class="num">3</span><h2>Pick a time</h2><small id="dayLbl"></small></div>
+      <div class="times" id="times"></div>
+    </section>
+
+    <!-- 4. Details -->
+    <section class="blk locked" id="b4">
+      <div class="blk-h"><span class="num">4</span><h2>Your details</h2></div>
+      <form id="form" autocomplete="on" onsubmit="return false">
+        <div class="two">
+          <label class="field"><span>First name</span><input id="fname" name="given-name" autocomplete="given-name" placeholder="First" required></label>
+          <label class="field"><span>Last name</span><input id="lname" name="family-name" autocomplete="family-name" placeholder="Last"></label>
+        </div>
+        <label class="field"><span>Phone (for the address text)</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567" required></label>
+        <label class="field"><span>Instagram (optional)</span><input id="ig" placeholder="@yourhandle" autocapitalize="off"></label>
+        <label class="field"><span>What are you thinking? (optional)</span><textarea id="notes" placeholder="e.g. low taper, keep length on top, textured fringe"></textarea></label>
+        <div class="prep"><span>💡</span><span>Come with <b>clean, washed hair</b> and no product. Dan texts you the address the morning of your appointment.</span></div>
+      </form>
+    </section>
+    <div class="pad-bottom"></div>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="done-wrap" id="done">
+    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="eyebrow">You're Booked</div>
+    <h1 class="h-display" style="margin-top:10px">See you <span class="serif" id="dName">soon</span></h1>
+    <p>Your spot is locked in. Watch for a text from Dan the morning of with the address.</p>
+    <div class="ticket" id="ticket"></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Add to Calendar</button>
+      <a class="btn btn-ghost" href="index.html">Back to Home</a>
+    </div>
+    <div class="next-up">
+      <div><b>01</b><span>Wash your hair the day of. No gel, wax or spray.</span></div>
+      <div><b>02</b><span>Bring a reference pic if you have one in mind.</span></div>
+      <div><b>03</b><span>Need to change something? DM <a href="https://www.instagram.com/cutbydan_/" target="_blank" rel="noopener" style="color:var(--gold)">@cutbydan_</a>.</span></div>
+    </div>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="sum" id="sum"><b>Choose a service</b>4 quick steps</div>
+    <button class="cta" id="cta" disabled>Continue</button>
+  </div>
+</div>
+
+<script>
+const SERVICES = {
+  cut:    {name:'Styled Haircut',     price:35, mins:60,  desc:'Consult, cut, style, neck shave + cologne'},
+  beard:  {name:'Haircut + Beard',    price:45, mins:60,  desc:'Everything in the cut, plus beard lineup'},
+  bleach: {name:'Bleach Service',     price:80, mins:120, desc:'2x bleach + toner, rinse, styled finish'},
+};
+// Hours: Mon–Sat, 12pm–6pm (edit here). 0 = Sunday.
+const HOURS = {open:12, close:18, closedDays:[0]};
+const DAYS_AHEAD = 21;
+
+const state = {svc:null, date:null, time:null};
+const $ = id => document.getElementById(id);
+const fmtTime = h => `${((h+11)%12)+1}:00 ${h<12?'AM':'PM'}`;
+const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const booked = JSON.parse(localStorage.getItem('cbd_bookings') || '[]');
+
+// Pseudo-random "already taken" slots so the calendar looks real
+function taken(dateKey, h){
+  if (booked.some(b => b.date === dateKey && h >= b.start && h < b.end)) return true;
+  let x = 0; for (const c of dateKey + h) x = (x * 31 + c.charCodeAt(0)) % 9973;
+  return x % 3 === 0;
+}
+
+// 1. Services
+$('svcs').innerHTML = Object.entries(SERVICES).map(([k,s]) => `
+  <button class="opt" data-k="${k}">
+    <span class="radio"></span>
+    <span class="info"><b>${s.name}</b><span class="d">${s.mins/60} hr · ${s.desc}</span></span>
+    <span class="pr">$${s.price}</span>
+  </button>`).join('');
+$('svcs').querySelectorAll('.opt').forEach(b => b.onclick = () => pickSvc(b.dataset.k, true));
+
+function pickSvc(k, scroll){
+  state.svc = k; state.time = null;
+  $('svcs').querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b.dataset.k === k));
+  renderTimes(); update();
+  if (scroll && !state.date) setTimeout(()=> $('b2').scrollIntoView({behavior:'smooth', block:'center'}), 150);
+}
+
+// 2. Dates
+const today = new Date(); today.setHours(0,0,0,0);
+const dates = [];
+for (let i = 0; i < DAYS_AHEAD; i++){ const d = new Date(today); d.setDate(d.getDate()+i); dates.push(d); }
+$('dates').innerHTML = dates.map((d,i) => {
+  const closed = HOURS.closedDays.includes(d.getDay());
+  const label = i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.toLocaleDateString('en-US',{month:'short'});
+  return `<button class="date" data-i="${i}" ${closed?'disabled':''}>
+    <small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b><i>${closed?'Closed':label}</i></button>`;
+}).join('');
+$('dates').querySelectorAll('.date').forEach(b => b.onclick = () => {
+  state.date = dates[+b.dataset.i]; state.time = null;
+  $('dates').querySelectorAll('.date').forEach(x => x.classList.toggle('sel', x === b));
+  $('monthLbl').textContent = state.date.toLocaleDateString('en-US',{month:'long', year:'numeric'});
+  renderTimes(); update();
+  setTimeout(()=> $('b3').scrollIntoView({behavior:'smooth', block:'center'}), 150);
+});
+
+// 3. Times
+function renderTimes(){
+  if (!state.date || !state.svc){ $('times').innerHTML = ''; return; }
+  const len = SERVICES[state.svc].mins / 60, dk = key(state.date), now = new Date();
+  const slots = [];
+  for (let h = HOURS.open; h + len <= HOURS.close; h++){
+    let free = true;
+    for (let k = h; k < h + len; k++) if (taken(dk, k)) free = false;
+    const past = state.date.getTime() === today.getTime() && h <= now.getHours();
+    slots.push(`<button class="time ${state.time===h?'sel':''}" data-h="${h}" ${free && !past ? '' : 'disabled'}>${fmtTime(h)}</button>`);
+  }
+  const anyFree = slots.some(s => !s.includes('disabled'));
+  $('times').innerHTML = anyFree ? slots.join('') : `<div class="empty" style="grid-column:1/-1">Fully booked this day. Try another date.</div>`;
+  $('dayLbl').textContent = state.date.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'});
+  $('times').querySelectorAll('.time').forEach(b => b.onclick = () => {
+    state.time = +b.dataset.h;
+    $('times').querySelectorAll('.time').forEach(x => x.classList.toggle('sel', x === b));
+    update();
+    setTimeout(()=> $('b4').scrollIntoView({behavior:'smooth', block:'start'}), 150);
+  });
+}
+
+// 4. Details
+['fname','phone'].forEach(id => $(id).addEventListener('input', update));
+$('phone').addEventListener('input', e => {
+  const v = e.target.value.replace(/\D/g,'').slice(0,10);
+  e.target.value = v.length > 6 ? `(${v.slice(0,3)}) ${v.slice(3,6)}-${v.slice(6)}` : v.length > 3 ? `(${v.slice(0,3)}) ${v.slice(3)}` : v;
+});
+const detailsOk = () => $('fname').value.trim().length > 0 && $('phone').value.replace(/\D/g,'').length === 10;
+
+// Progress + bottom bar
+function update(){
+  const s = state.svc && SERVICES[state.svc];
+  const steps = [!!s, !!state.date, state.time !== null, detailsOk()];
+  ['b1','b2','b3','b4'].forEach((id,i) => {
+    $(id).classList.toggle('done', steps[i]);
+    if (i > 0) $(id).classList.toggle('locked', !steps.slice(0,i).every(Boolean));
+  });
+  const cta = $('cta');
+  if (!s){ $('sum').innerHTML = '<b>Choose a service</b>4 quick steps'; cta.disabled = true; cta.textContent = 'Continue'; return; }
+  const when = state.date ? state.date.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'}) + (state.time!==null ? ' · ' + fmtTime(state.time) : '') : 'Pick a day';
+  $('sum').innerHTML = `<b>${s.name} · $${s.price}</b>${when}`;
+  const all = steps.every(Boolean);
+  cta.disabled = !all; cta.textContent = all ? 'Confirm Booking' : (state.time !== null ? 'Add your details' : 'Continue');
+}
+
+// Confirm
+$('cta').onclick = () => {
+  const s = SERVICES[state.svc], len = s.mins/60, name = $('fname').value.trim();
+  booked.push({date:key(state.date), start:state.time, end:state.time+len, name, svc:state.svc});
+  localStorage.setItem('cbd_bookings', JSON.stringify(booked));
+  $('dName').textContent = name + '.';
+  const dateStr = state.date.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
+  $('ticket').innerHTML = `
+    <div class="row"><span>Service</span><b>${s.name}</b></div>
+    <div class="row"><span>Date</span><b>${dateStr}</b></div>
+    <div class="row"><span>Time</span><b>${fmtTime(state.time)} – ${fmtTime(state.time+len)}</b></div>
+    <div class="row"><span>Barber</span><b>Dan</b></div>
+    <div class="row"><span>Location</span><b>Harrisonburg, VA<br><small style="color:var(--muted);font-weight:400">Address texted morning of</small></b></div>
+    <div class="row total"><span>Total (pay at cut)</span><b>$${s.price}</b></div>`;
+  document.body.classList.add('confirmed'); window.scrollTo({top:0});
+};
+
+// Add to calendar (.ics)
+$('cal').onclick = () => {
+  const s = SERVICES[state.svc], d = new Date(state.date); d.setHours(state.time);
+  const e = new Date(d.getTime() + s.mins*60000);
+  const f = x => x.getFullYear() + String(x.getMonth()+1).padStart(2,'0') + String(x.getDate()).padStart(2,'0') + 'T' + String(x.getHours()).padStart(2,'0') + '0000';
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cut By Dan//EN','BEGIN:VEVENT',
+    'UID:' + Date.now() + '@cutbydan','DTSTAMP:' + f(new Date()),'DTSTART:' + f(d),'DTEND:' + f(e),
+    'SUMMARY:' + s.name + ' with Cut By Dan','LOCATION:Harrisonburg\\, VA (address texted morning of)',
+    'DESCRIPTION:Come with clean\\, washed hair and no product.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'cut-by-dan.ics'; a.click();
+};
+
+// Preselect from ?service=
+const pre = new URLSearchParams(location.search).get('service');
+if (SERVICES[pre]) pickSvc(pre, false);
+update();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:title" content="Cut By Dan — #1 JMU Barber">
 <meta property="og:description" content="Scissor + texture specialist. Harrisonburg, VA. Book your cut.">
-<meta property="og:image" content="assets/DggO4UFjhcH.jpg">
+<meta property="og:image" content="assets/hero2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@
   --display:'Anton', Impact, sans-serif; --body:'Inter', system-ui, -apple-system, sans-serif;
   --serif:'Instrument Serif', Georgia, serif;
   --pad:clamp(20px,5vw,56px); --max:1200px;
-  --book:"https://booksy.com/en-us/1573603_cutbydan-barbershop_barber-shop_134574_harrisonburg";
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -54,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:35% 20%;transform:scale(1.04);animation:slowzoom 18s ease-out forwards}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(1.04);animation:slowzoom 18s ease-out forwards}
 @keyframes slowzoom{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.1) 30%,rgba(11,11,12,.55) 58%,var(--ink) 96%)}
 .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(110px,14vh,140px)}
@@ -68,6 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Stats */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats+section{}
 .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
 .stat{padding:22px 0;text-align:center}
 .stat+.stat{border-left:1px solid var(--line)}
@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
 /* Marquee */
-.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:16px 0;background:var(--ink-2)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);padding:16px 0;background:var(--ink-2)}
 .marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
 .marquee span{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.06em;padding:0 22px;color:#cfc9bd;white-space:nowrap}
 .marquee span i{font-style:normal;color:var(--gold);padding-left:22px}
@@ -114,6 +114,9 @@ section{padding:clamp(72px,11vw,130px) 0;scroll-margin-top:40px}
 .g-item:hover img{transform:scale(1.05)}
 .g-item.tall{grid-row:span 2;aspect-ratio:auto}
 .more-row{display:flex;justify-content:center;margin-top:28px}
+.g-item.extra{display:none}
+.gallery.expanded .g-item.extra{display:block;animation:fadeup .5s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* Reels */
 .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 8px;margin:0 calc(var(--pad) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-left:var(--pad)}
@@ -203,13 +206,70 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 .modal-actions{display:flex;justify-content:center;margin-top:12px}
 .modal-actions a{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
+
+/* Famous Faces */
+.faces{display:grid;gap:14px}
+.face{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--ink-3);text-align:left;isolation:isolate}
+.face>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease;z-index:-1}
+.face:hover>img{transform:scale(1.04)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 28%,transparent 45%,rgba(0,0,0,.9) 100%);z-index:-1}
+.face-top{position:absolute;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:10px}
+.ring{width:46px;height:46px;border-radius:50%;padding:2.5px;background:conic-gradient(from 210deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);flex:none}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #000}
+.face-top b{display:block;font-size:14px}
+.face-top small{font-size:12px;color:rgba(255,255,255,.75)}
+.newtag{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.14em;background:#ee2a7b;color:#fff;padding:5px 9px;border-radius:999px}
+.bars{position:absolute;top:8px;left:12px;right:12px;display:flex;gap:4px}
+.bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35)}
+.bars i:first-child{background:#fff}
+.face-bot{position:absolute;left:18px;right:18px;bottom:18px}
+.face-bot h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,9vw,46px);line-height:.95;margin:6px 0 10px}
+.face-bot p{font-size:14.5px;color:#e4ded2;max-width:360px}
+.face-bot .tap{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px}
+.press{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2);width:100%;text-align:left}
+.press img{width:64px;height:80px;object-fit:cover;border-radius:8px;flex:none}
+.press b{display:block;font-size:15px}
+.press span{font-size:13px;color:var(--muted)}
+
+/* Story viewer */
+.story{position:fixed;inset:0;z-index:120;background:#000;display:none;align-items:center;justify-content:center}
+.story.open{display:flex}
+.story-frame{position:relative;width:100%;height:100%;max-width:460px;max-height:100svh;overflow:hidden;background:#111}
+@media (min-width:600px){.story-frame{height:min(92svh,820px);border-radius:18px}}
+.story-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 60%,rgba(0,0,0,.85));pointer-events:none}
+.s-bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.s-bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.s-bars i b{display:block;height:100%;width:0;background:#fff}
+.s-head{position:absolute;top:calc(24px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:3;font-size:14px}
+.s-head .ring{width:36px;height:36px}
+.s-head small{color:rgba(255,255,255,.7);margin-left:4px}
+.s-close{margin-left:auto;width:40px;height:40px;display:grid;place-items:center}
+.s-close svg{width:24px;height:24px}
+.s-cap{position:absolute;left:18px;right:18px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3;font-size:17px;font-weight:600;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.s-cap a{display:inline-flex;margin-top:14px;font-size:13px;background:#fff;color:#000;padding:9px 16px;border-radius:999px}
+.s-nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
+.s-prev{left:0}.s-next{right:0;width:65%}
+
 /* Reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee-track,.hero-bg img{animation:none}}
 
+/* Mobile hero: photo on top, text below so the cut is clear */
+@media (max-width:979px){
+  .hero{display:block;min-height:0}
+  .hero::after{display:none}
+  .hero-bg{position:relative;height:min(56svh,520px);overflow:hidden}
+  .hero-bg::after{content:"";position:absolute;inset:0 0 -2px 0;background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,transparent 22%,transparent 55%,var(--ink) 94%)}
+  .hero-bg img{object-position:50% 30%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 97%);mask-image:linear-gradient(180deg,#000 55%,transparent 97%)}
+  .hero-inner{margin-top:-60px;padding-bottom:36px}
+  .hero h1{margin:10px 0 14px}
+}
+
 /* ---------- Desktop ---------- */
 @media (min-width:760px){
+  .faces{grid-template-columns:1fr 1fr}
   .menu{grid-template-columns:repeat(3,1fr)}
   .svc{padding:30px 28px}
   .gallery{grid-template-columns:repeat(4,1fr);gap:10px}
@@ -222,7 +282,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
   .nav-links{display:flex}
   .hero{align-items:center}
   .hero-inner{padding-bottom:0}
-  .hero-bg img{object-position:center 22%}
+  .hero-bg img{object-position:center 26%}
   .hero::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(11,11,12,.75) 38%,rgba(11,11,12,.1) 70%),linear-gradient(180deg,transparent 70%,var(--ink))}
   .hero-bg{left:28%}
   .sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
@@ -243,23 +303,24 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
     <nav class="nav-links">
       <a href="#services">Services</a>
       <a href="#work">The Work</a>
+      <a href="#faces">Famous Faces</a>
       <a href="#reels">Reels</a>
       <a href="#about">About</a>
       <a href="#reviews">Reviews</a>
     </nav>
-    <a class="btn btn-gold book-link" href="#" target="_blank" rel="noopener">Book Now</a>
+    <a class="btn btn-gold book-link" href="book.html">Book Now</a>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="top" style="padding:0">
-  <div class="hero-bg"><img src="assets/DggO4UFjhcH.jpg" alt="Dan cutting a client's hair" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="assets/hero2.jpg" alt="Fresh textured curly cut by Dan" fetchpriority="high"></div>
   <div class="wrap hero-inner">
-    <div class="eyebrow">Harrisonburg, VA &nbsp;·&nbsp; JMU</div>
+    <div class="eyebrow">Harrisonburg, VA &nbsp;·&nbsp; NOVA</div>
     <h1 class="h-display"><span class="serif">the #1 JMU barber</span>Cut By<br>Dan.</h1>
     <p class="lede">Scissor and texture specialist. Fades, tapers, mullets, curls and bleach. Every cut fully styled, from the consult to the cologne.</p>
     <div class="hero-cta">
-      <a class="btn btn-gold book-link" href="#" target="_blank" rel="noopener">
+      <a class="btn btn-gold book-link" href="book.html">
         Book Your Cut
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -268,19 +329,19 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="wrap">
-    <div class="stat"><b>5.0★</b><span>Booksy</span></div>
-    <div class="stat"><b>2.7K+</b><span>Followers</span></div>
-    <div class="stat"><b>3+ Yrs</b><span>Experience</span></div>
-  </div>
-</div>
-
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <span>Scissor Cuts<i>✦</i></span><span>Texture<i>✦</i></span><span>Tapers<i>✦</i></span><span>Modern Mullets<i>✦</i></span><span>Curls<i>✦</i></span><span>Bleach<i>✦</i></span><span>Beard<i>✦</i></span><span>Fades<i>✦</i></span>
     <span>Scissor Cuts<i>✦</i></span><span>Texture<i>✦</i></span><span>Tapers<i>✦</i></span><span>Modern Mullets<i>✦</i></span><span>Curls<i>✦</i></span><span>Bleach<i>✦</i></span><span>Beard<i>✦</i></span><span>Fades<i>✦</i></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>5.0★</b><span>Rating</span></div>
+    <div class="stat"><b>2.7K+</b><span>Followers</span></div>
+    <div class="stat"><b>3+ Yrs</b><span>Experience</span></div>
   </div>
 </div>
 
@@ -296,7 +357,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
     </div>
 
     <div class="menu">
-      <a class="svc rv book-link" href="#" target="_blank" rel="noopener">
+      <a class="svc rv book-link" href="book.html?service=cut">
         <div class="svc-top"><h3>Styled Haircut</h3><span class="price">$35</span></div>
         <div class="meta"><span class="tag hot">Most Popular</span><span class="tag">1 hr</span></div>
         <ul>
@@ -306,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
         </ul>
         <div class="go">Book this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       </a>
-      <a class="svc rv book-link" href="#" target="_blank" rel="noopener">
+      <a class="svc rv book-link" href="book.html?service=beard">
         <div class="svc-top"><h3>Haircut + Beard</h3><span class="price">$45</span></div>
         <div class="meta"><span class="tag">1 hr</span></div>
         <ul>
@@ -316,7 +377,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
         </ul>
         <div class="go">Book this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       </a>
-      <a class="svc rv book-link" href="#" target="_blank" rel="noopener">
+      <a class="svc rv book-link" href="book.html?service=bleach">
         <div class="svc-top"><h3>Bleach Service</h3><span class="price">$80</span></div>
         <div class="meta"><span class="tag">2 hrs</span></div>
         <ul>
@@ -339,12 +400,53 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
         <div class="eyebrow">Portfolio</div>
         <h2 class="h-display" style="margin-top:12px">The Work</h2>
       </div>
-      <p>Straight from the chair. Tap any cut to see it bigger.</p>
+      <p>A few favorites straight from the chair. Tap any cut to see it bigger.</p>
     </div>
     <div class="gallery" id="gallery"></div>
-    <div class="more-row rv"><a class="btn btn-ghost" href="https://www.instagram.com/cutbydan_/" target="_blank" rel="noopener">
+    <div class="more-row rv" style="gap:10px;flex-wrap:wrap"><button class="btn btn-gold" id="seeMore">See More Cuts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><a class="btn btn-ghost" href="https://www.instagram.com/cutbydan_/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
       More on Instagram</a></div>
+  </div>
+</section>
+
+<!-- FAMOUS FACES -->
+<section id="faces" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow">Who's Been In The Chair</div>
+        <h2 class="h-display" style="margin-top:12px">Famous Faces</h2>
+      </div>
+      <p>From a JMU interview to an LA set. Tap a story to watch.</p>
+    </div>
+    <div class="faces">
+      <button class="face rv" data-story="fishback">
+        <img src="assets/fish1.jpg" alt="Dan cutting James Fishback's hair" loading="lazy">
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="face-top"><span class="ring"><img src="assets/fish4.jpg" alt=""></span><span><b>cutbydan_</b><small>JMU · Dec 3</small></span><span class="newtag">NEW</span></div>
+        <div class="face-bot">
+          <div class="eyebrow">Latest Post</div>
+          <h3>James Fishback</h3>
+          <p>Cut James while he sat down for an interview with The Breeze, JMU's student paper.</p>
+          <span class="tap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg> Watch story</span>
+        </div>
+      </button>
+      <button class="face rv" data-story="clav">
+        <img src="assets/clav2.jpg" alt="Dan trimming Clavicular's hair on set" loading="lazy" style="object-position:center 30%">
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="face-top"><span class="ring"><img src="assets/clav3.jpg" alt=""></span><span><b>cutbydan_</b><small>Los Angeles</small></span></div>
+        <div class="face-bot">
+          <div class="eyebrow">On Set · LA</div>
+          <h3>Clavicular</h3>
+          <p>A light trim for Clavicular during a week-long shoot in Los Angeles. "A week I'll never forget."</p>
+          <span class="tap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg> Watch story</span>
+        </div>
+      </button>
+    </div>
+    <button class="press rv" data-story="fishback" data-start="5">
+      <img src="assets/fish6.jpg" alt="The Breeze newspaper featuring Dan" loading="lazy">
+      <span><b>As seen in The Breeze 📰</b><span>Dan's cut made the front page of JMU's student newspaper.</span></span>
+    </button>
   </div>
 </section>
 
@@ -367,15 +469,13 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="about-photos rv">
-      <div class="main"><img src="assets/DeXXGXGiepP.jpg" alt="Dan cutting on set at a photoshoot" loading="lazy" style="object-position:30% 40%"></div>
-      <div class="inset"><img src="assets/DfKpygtp10w.jpg" alt="Dan, the barber" loading="lazy" style="object-position:center 70%"></div>
-      <div class="badge"><span class="dot"></span>Taking new clients</div>
+      <div class="main"><img src="assets/fish3.jpg" alt="Dan mid-cut" loading="lazy" style="object-position:center 35%"></div>
     </div>
     <div class="about-copy rv">
       <div class="eyebrow">Meet Your Barber</div>
       <h2 class="h-display">Daniel. <span class="serif">Student by day,</span> barber always.</h2>
       <p>Dan is a JMU student who has been cutting for over three years, building a following one fresh cut at a time across Harrisonburg and Northern Virginia.</p>
-      <p>His specialty is scissor work and texture: the cuts that need a real eye, not just a clipper guard. From photoshoot sets to dorm-room chairs, the standard is the same. You walk out looking like the best version of you.</p>
+      <p>His specialty is scissor work and texture: the cuts that need a real eye, not just a clipper guard. From an LA photoshoot to a dorm-room chair, the standard is the same. You walk out looking like the best version of you.</p>
       <div class="pillars">
         <div class="pillar"><b>Scissor Work</b><span>Precision shaping for length and flow.</span></div>
         <div class="pillar"><b>Texture</b><span>Curls, waves, crops and fringes done right.</span></div>
@@ -394,11 +494,11 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
         <div class="eyebrow">Reviews</div>
         <h2 class="h-display" style="margin-top:12px">Word Is Out</h2>
       </div>
-      <p>Every single review on Booksy is five stars.</p>
+      <p>Every single review is five stars.</p>
     </div>
     <div class="rating-card rv">
       <div><b>5.0</b><div class="stars">★★★★★</div></div>
-      <p style="text-align:right">Based on verified<br>Booksy clients</p>
+      <p style="text-align:right">Based on verified<br>client reviews</p>
     </div>
     <div class="reviews">
       <figure class="review rv">
@@ -430,7 +530,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
       </div>
     </div>
     <div class="steps">
-      <div class="step rv"><div><h4>Book online</h4><p>Pick a service and time on Booksy. Takes under a minute.</p></div></div>
+      <div class="step rv"><div><h4>Book online</h4><p>Pick a service and a time right here. Takes under a minute.</p></div></div>
       <div class="step rv"><div><h4>Get the address</h4><p>Dan texts you the morning of with the address and instructions.</p></div></div>
       <div class="step rv"><div><h4>Come ready</h4><p>Show up with clean, washed hair, no product. Same for your beard.</p></div></div>
       <div class="step rv"><div><h4>Walk out fresh</h4><p>Consult, cut, style, neck shave and a spritz of cologne.</p></div></div>
@@ -445,8 +545,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
     <div class="eyebrow rv">Spots fill up fast</div>
     <h2 class="h-display rv">Get Cut<br>By Dan.</h2>
     <p class="rv">Grab your spot before the week fills up. Harrisonburg most days, NOVA on select dates.</p>
-    <a class="btn btn-gold book-link rv" href="#" target="_blank" rel="noopener" style="height:60px;padding:0 36px;font-size:16px">
-      Book on Booksy
+    <a class="btn btn-gold book-link rv" href="book.html" style="height:60px;padding:0 36px;font-size:16px">
+      Book Your Spot
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>
@@ -469,7 +569,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
         <a href="#services">Services</a>
         <a href="#work">The Work</a>
         <a href="#reviews">Reviews</a>
-        <a class="book-link" href="#" target="_blank" rel="noopener">Book</a>
+        <a class="book-link" href="book.html">Book</a>
       </div>
       <div>
         <h5>Follow</h5>
@@ -486,7 +586,20 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 <!-- STICKY MOBILE BOOK BAR -->
 <div class="bookbar" id="bookbar">
   <div class="t"><b>Cut By Dan</b><span>Styled cuts from $35</span></div>
-  <a class="btn btn-gold book-link" href="#" target="_blank" rel="noopener">Book Now</a>
+  <a class="btn btn-gold book-link" href="book.html">Book Now</a>
+</div>
+
+<!-- STORY VIEWER -->
+<div class="story" id="story" role="dialog" aria-modal="true" aria-label="Story">
+  <div class="story-frame">
+    <img id="sImg" alt="">
+    <div class="s-bars" id="sBars"></div>
+    <div class="s-head"><span class="ring"><img id="sAvatar" alt=""></span><b>cutbydan_</b><small id="sWhen"></small>
+      <button class="s-close" id="sClose" aria-label="Close story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button class="s-nav s-prev" id="sPrev" aria-label="Previous"></button>
+    <button class="s-nav s-next" id="sNext" aria-label="Next"></button>
+    <div class="s-cap" id="sCap"></div>
+  </div>
 </div>
 
 <!-- MODAL -->
@@ -499,8 +612,6 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(120px + env(safe-are
 </div>
 
 <script>
-const BOOK = "https://booksy.com/en-us/1573603_cutbydan-barbershop_barber-shop_134574_harrisonburg";
-document.querySelectorAll('.book-link').forEach(a => a.href = BOOK);
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // Gallery: finished cuts
@@ -508,12 +619,70 @@ const cuts = ["Dct21fAp-Bn","Dbl3aehpRBE","DcrVy5Lp2wP","Db_NkinugXG","DdcFHcrpB
 const g = document.getElementById('gallery');
 cuts.forEach((id,i) => {
   const b = document.createElement('button');
-  b.className = 'g-item rv';
+  b.className = 'g-item rv' + (i >= 4 ? ' extra' : '');
   b.setAttribute('aria-label','View haircut photo');
   b.innerHTML = `<img src="assets/${id}.jpg" alt="Haircut by Cut By Dan" loading="lazy">`;
   b.onclick = () => openModal(`<img src="assets/${id}.jpg" alt="Haircut by Cut By Dan">`, `https://www.instagram.com/reel/${id}/`, 'View on Instagram');
   g.appendChild(b);
 });
+
+
+// Stories
+const STORIES = {
+  fishback: { when:'JMU · Dec 3', avatar:'fish4', post:'https://www.instagram.com/p/DggO4UFjhcH/', slides:[
+    ['fish1','Got a huge opportunity to cut James Fishback ✂️'],
+    ['fish3','He sat down for an interview with The Breeze'],
+    ['fish4','Cutting up'],
+    ['fish2','Fresh before the cameras roll'],
+    ['fish5','Finishing touches'],
+    ['fish6','…and it made the front page 📰'],
+  ]},
+  clav: { when:'Los Angeles', avatar:'clav3', post:'https://www.instagram.com/p/DeXXGXGiepP/', slides:[
+    ['clav2','Light trim for Clavicular ✂️'],
+    ['clav1','On set in LA'],
+    ['clav3','Had an absolute blast this week'],
+    ['clav4','Doing what I love on a bigger stage'],
+    ['clav5','A week I\'ll never forget. More to come.'],
+  ]},
+};
+const st = {el:document.getElementById('story'), key:null, i:0, timer:null, t0:0, dur:4500};
+function showSlide(){
+  const s = STORIES[st.key], [img,cap] = s.slides[st.i];
+  document.getElementById('sImg').src = `assets/${img}.jpg`;
+  const last = st.i === s.slides.length-1;
+  document.getElementById('sCap').innerHTML = cap + (last ? `<br><a href="${s.post}" target="_blank" rel="noopener">View post on Instagram ↗</a>` : '');
+  [...document.querySelectorAll('#sBars b')].forEach((b,k)=>{ b.style.transition='none'; b.style.width = k < st.i ? '100%' : '0'; });
+  const cur = document.querySelectorAll('#sBars b')[st.i];
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ cur.style.transition=`width ${st.dur}ms linear`; cur.style.width='100%'; }));
+  clearTimeout(st.timer); st.timer = setTimeout(nextSlide, st.dur);
+}
+function openStory(key, start=0){
+  const s = STORIES[key]; st.key = key; st.i = start;
+  document.getElementById('sAvatar').src = `assets/${s.avatar}.jpg`;
+  document.getElementById('sWhen').textContent = s.when;
+  document.getElementById('sBars').innerHTML = s.slides.map(()=>'<i><b></b></i>').join('');
+  s.slides.forEach(([img])=>{ new Image().src = `assets/${img}.jpg`; });
+  st.el.classList.add('open'); document.body.style.overflow='hidden'; showSlide();
+}
+function closeStory(){ clearTimeout(st.timer); st.el.classList.remove('open'); document.body.style.overflow=''; }
+function nextSlide(){ const n = STORIES[st.key].slides.length; if (st.i < n-1){ st.i++; showSlide(); } else closeStory(); }
+function prevSlide(){ if (st.i > 0){ st.i--; } showSlide(); }
+document.getElementById('sNext').onclick = nextSlide;
+document.getElementById('sPrev').onclick = prevSlide;
+document.getElementById('sClose').onclick = closeStory;
+document.querySelectorAll('[data-story]').forEach(b => b.onclick = () => openStory(b.dataset.story, +(b.dataset.start||0)));
+document.addEventListener('keydown', e => { if (!st.el.classList.contains('open')) return; if (e.key==='Escape') closeStory(); if (e.key==='ArrowRight') nextSlide(); if (e.key==='ArrowLeft') prevSlide(); });
+let ty=null; st.el.addEventListener('touchstart', e=>{ ty=e.touches[0].clientY; }, {passive:true});
+st.el.addEventListener('touchend', e=>{ if (ty!==null && e.changedTouches[0].clientY - ty > 90) closeStory(); ty=null; });
+
+// See more cuts
+const seeMore = document.getElementById('seeMore');
+seeMore.onclick = () => {
+  const ex = g.classList.toggle('expanded');
+  seeMore.innerHTML = ex ? 'Show Less <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>' : 'See More Cuts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+  g.querySelectorAll('.extra').forEach(el => el.classList.add('in'));
+  if (!ex) document.getElementById('work').scrollIntoView({behavior:'smooth'});
+};
 
 // Reels
 const reels = [
